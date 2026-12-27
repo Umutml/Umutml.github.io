@@ -1,39 +1,69 @@
-$root = $PSScriptRoot
-$port = 8888
+param([int]$Port = 8888)
+$root = [IO.Path]::GetFullPath($PSScriptRoot) + '\'
 $listener = New-Object System.Net.HttpListener
-$listener.Prefixes.Add("http://localhost:$port/")
-$listener.Start()
-Write-Host "Serving $root on http://localhost:$port/"
-
+$listener.Prefixes.Add("http://localhost:$Port/")
 $mime = @{
-  ".html"="text/html; charset=utf-8"; ".css"="text/css; charset=utf-8"; ".js"="application/javascript; charset=utf-8";
-  ".png"="image/png"; ".jpg"="image/jpeg"; ".jpeg"="image/jpeg"; ".gif"="image/gif";
-  ".svg"="image/svg+xml"; ".ico"="image/x-icon"; ".pdf"="application/pdf"; ".woff"="font/woff"; ".woff2"="font/woff2"
+  ".html"="text/html; charset=utf-8"; ".css"="text/css"; ".js"="application/javascript"
+  ".png"="image/png"; ".jpg"="image/jpeg"; ".webp"="image/webp"; ".mp4"="video/mp4"
+  ".svg"="image/svg+xml"; ".ico"="image/x-icon"; ".pdf"="application/pdf"; ".woff2"="font/woff2"
+  ".webmanifest"="application/manifest+json"; ".txt"="text/plain"; ".xml"="application/xml"
 }
-
-while ($listener.IsListening) {
-  $context = $listener.GetContext()
-  $req = $context.Request
-  $res = $context.Response
-  try {
-    $path = [System.Uri]::UnescapeDataString($req.Url.AbsolutePath)
-    if ($path -eq "/") { $path = "/index.html" }
-    $file = Join-Path $root ($path.TrimStart("/"))
-    if (Test-Path $file -PathType Leaf) {
-      $ext = [System.IO.Path]::GetExtension($file)
-      $ct = $mime[$ext]
-      if (-not $ct) { $ct = "application/octet-stream" }
-      $bytes = [System.IO.File]::ReadAllBytes($file)
-      $res.ContentType = $ct
-      $res.ContentLength64 = $bytes.Length
-      $res.OutputStream.Write($bytes, 0, $bytes.Length)
-    } else {
-      $res.StatusCode = 404
-      $bytes = [System.Text.Encoding]::UTF8.GetBytes("Not found: $path")
-      $res.OutputStream.Write($bytes, 0, $bytes.Length)
+$listener.Start()
+Write-Host "Preview http://localhost:$Port/"
+try {
+  while ($listener.IsListening) {
+    $context = $listener.GetContext()
+    $req = $context.Request
+    $res = $context.Response
+    $stream = $null
+    try {
+      if ($req.HttpMethod -notin 'GET','HEAD') { $res.StatusCode = 405; continue }
+      $path = [Uri]::UnescapeDataString($req.Url.AbsolutePath).TrimStart('/')
+      if (!$path -or $path.EndsWith('/')) { $path += 'index.html' }
+      $file = [IO.Path]::GetFullPath($root + $path)
+      $ext = [IO.Path]::GetExtension($file)
+      if (!$file.StartsWith($root,[StringComparison]::OrdinalIgnoreCase) -or
+          $path -match '(^|[\\/])\.|:' -or !$mime.ContainsKey($ext) -or ![IO.File]::Exists($file)) {
+        $res.StatusCode = 404
+        $file = $root + '404.html'
+        $ext = '.html'
+      }
+      $res.ContentType = $mime[$ext]
+      $res.Headers['Cache-Control'] = 'no-cache'
+      $stream = [IO.File]::OpenRead($file)
+      $length = $stream.Length
+      $res.Headers['Accept-Ranges'] = 'bytes'
+      $range = $req.Headers['Range']
+      if ($range -and $range -match '^bytes=(\d*)-(\d*)$' -and ($Matches[1] -or $Matches[2])) {
+        $start = if ($Matches[1]) { [long]$Matches[1] } else { [math]::Max(0L, $length - [long]$Matches[2]) }
+        $end = if ($Matches[1] -and $Matches[2]) { [math]::Min($length-1,[long]$Matches[2]) } else { $length-1 }
+        if ($start -gt $end) {
+          $res.StatusCode = 416
+          $res.Headers['Content-Range'] = "bytes */$length"
+          continue
+        }
+        $res.StatusCode = 206
+        $res.Headers['Content-Range'] = "bytes $start-$end/$length"
+        $stream.Position = $start
+        $length = $end - $start + 1
+      }
+      $res.ContentLength64 = $length
+      if ($req.HttpMethod -eq 'HEAD') { continue }
+      $buffer = New-Object byte[] 65536
+      while ($length -gt 0) {
+        $n = $stream.Read($buffer,0,[math]::Min(65536L,$length))
+        if (!$n) { break }
+        $res.OutputStream.Write($buffer,0,$n)
+        $length -= $n
+      }
+    } catch [Net.HttpListenerException] {
+      # Browsers cancel the previous range when seeking.
+    } catch {
+      Write-Warning $_
+      $res.StatusCode = 500
+    } finally {
+      if ($stream) { $stream.Dispose() }
+      $res.Close()
     }
-  } catch {
-  } finally {
-    $res.OutputStream.Close()
   }
-}
+} finally { $listener.Close() }
