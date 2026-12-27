@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Umut Muslihoğlu — Unity &amp; C# Game Developer</title>
-  <meta name="description" content="I worked on Football Mates, No Surrender Heroes and The War. Watch gameplay from my Unity projects and explore the code behind my prototypes.">
+  <meta name="description" content="I worked on Football Mates, No Surrender Heroes and Zombie Survival Apocalyptic. Watch gameplay from my Unity projects and explore the code behind my prototypes.">
   <meta name="theme-color" content="#f8f6ef">
   <link rel="canonical" href="https://umutmuslihoglu.com/">
   <meta property="og:title" content="Umut Muslihoğlu — Unity &amp; C# Game Developer">
@@ -20,7 +20,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/portfolio.css?v=5.3">
+  <link rel="stylesheet" href="css/portfolio.css?v=5.4">
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/anton-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +33,7 @@
     "knowsAbout":["Unity","C#","Multiplayer games","Mobile game development","Performance profiling","CI/CD"]
   }
   </script>
-  <script src="js/portfolio.js?v=5.2" defer></script>
+  <script src="js/portfolio.js?v=5.4" defer></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -67,7 +67,7 @@
       <div class="bio">
         <p class="role">Unity &amp; C# Game Developer</p>
         <h1 lang="tr">Umut <br>Muslihoğlu<span>.</span></h1>
-        <p class="lead">I was the sole Unity client developer on <a href="#football-mates">Football Mates</a> and worked on No Surrender Heroes and The War. Now I’m building Grow Manor, my own PC game.</p>
+        <p class="lead">I was the sole Unity client developer on <a href="#football-mates">Football Mates</a> and worked on multiplayer for <a href="#heroes">No Surrender Heroes</a>. Now I’m building Grow Manor, my own PC game.</p>
         <div class="actions"><a class="btn" href="#project">See my work <svg class="icon down" aria-hidden="true"><use href="#down"/></svg></a><a class="link" href="#contact">Get in touch <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
       </div>
       <div class="showcase">
@@ -99,7 +99,7 @@
     <div class="heading">
       <h2>Selected work</h2>
       <nav aria-label="Browse projects">
-        <a href="#grow-manor">In progress</a><a href="#live-games">Live games</a><a href="#prototypes">Prototypes</a>
+        <a href="#grow-manor">In progress</a><a href="#live-games">Highlights</a><a href="#prototypes">Prototypes</a>
       </nav>
     </div>
     <article id="grow-manor" class="feature">
@@ -160,7 +160,7 @@
   </section>
   <section id="live-games" class="dark">
     <div class="wrap">
-      <div class="heading"><h2>Live games</h2><p>Casual and midcore mobile games.<br>Figures from my time on each team.</p></div>
+      <div class="heading"><h2>Game highlights</h2><p>Player counts and downloads reflect my time on each team.</p></div>
       <article id="football-mates" class="football">
         <div>
           <p class="meta">Kumkuat Games · Football management</p>
@@ -180,15 +180,25 @@
           <h3>No Surrender Heroes&nbsp;<a class="share" href="work/heroes.html" title="Copy project link" aria-label="Copy link to No Surrender Heroes"><svg class="icon chain" aria-hidden="true"><use href="#chain"/></svg></a></h3>
           <p>I worked on multiplayer networking with Photon Bolt, updated the in-game UI and built the rewarded ad system.</p>
         </article>
-        <article id="the-war">
-          <button class="visual" data-open="war" aria-label="Watch trailer — NS The War">
-            <img src="img/portfolio/thewar7.jpg" alt="NS The War in first person" loading="lazy" width="641" height="482"><span class="watch"><svg class="icon play" aria-hidden="true"><use href="#play"/></svg>Watch trailer</span>
+        <article id="zombie">
+          <button class="visual" data-open="zombie" aria-label="Watch Zombie Survival Apocalyptic gameplay">
+            <img loading="lazy" src="img/portfolio/0.jpg" alt="A truck surrounded by zombies on a highway" width="542" height="631"><span class="watch"><svg class="icon play" aria-hidden="true"><use href="#play"/></svg>Watch gameplay</span>
           </button>
+          <p class="meta">Top-down survival · Developer</p>
+          <h3>Zombie Survival Apocalyptic&nbsp;<a class="share" href="work/zombie.html" title="Copy project link" aria-label="Copy link to Zombie Survival Apocalyptic"><svg class="icon chain" aria-hidden="true"><use href="#chain"/></svg></a></h3>
+          <p>I worked on this top-down survival game where a crew fights off a zombie horde from the back of a truck.</p>
+        </article>
+      </div>
+      <article id="the-war" class="supporting">
+        <button class="visual" data-open="war" aria-label="Watch trailer — NS The War">
+          <img src="img/portfolio/thewar7.jpg" alt="NS The War in first person" loading="lazy" width="641" height="482"><span class="watch"><svg class="icon play" aria-hidden="true"><use href="#play"/></svg>Watch trailer</span>
+        </button>
+        <div>
           <p class="meta">No Surrender Studio · Shooter · 10K+ downloads</p>
           <h3>NS The War&nbsp;<a class="share" href="work/the-war.html" title="Copy project link" aria-label="Copy link to NS The War"><svg class="icon chain" aria-hidden="true"><use href="#chain"/></svg></a></h3>
           <p>I managed the iOS and Android build pipeline and profiled CPU, memory and rendering costs to improve frame rates.</p>
-        </article>
-      </div>
+        </div>
+      </article>
     </div>
   </section>
   <section class="wrap" id="prototypes">
@@ -234,7 +244,7 @@
       </article>
     </div>
     <details id="archive">
-      <summary>More prototypes <span>07</span></summary>
+      <summary>More prototypes <span>02</span></summary>
       <div class="cards">
       <article id="sumo">
         <button class="visual" data-open="sumo" aria-label="Watch Sumo Fight gameplay">
@@ -253,49 +263,6 @@
         <p class="meta">2D platformer · Developer</p><h3>Juger Rick</h3>
         <p>I designed tilemap levels and programmed enemies and shooting.</p>
         <a class="link" href="https://github.com/Umutml/JugerRick-2D-Platformer">View code <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
-      </article>
-      <article id="roller">
-        <button class="visual" data-open="roller" aria-label="Watch Ball Roller gameplay">
-          <img loading="lazy" src="img/portfolio/6.jpg" alt="Ball Roller" width="444" height="400">
-          <span class="round"><svg class="icon play" aria-hidden="true"><use href="#play"/></svg></span>
-        </button>
-        <p class="meta">Arcade · Developer</p><h3>Ball Roller</h3>
-        <p>I built a rolling group of balls that grows as you move through the course.</p>
-        <a class="link" href="https://github.com/Umutml/BumpPopRoller">View code <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
-      </article>
-      <article id="zombie">
-        <button class="visual" data-open="zombie" aria-label="Watch Zombie Survival Apocalyptic gameplay">
-          <img loading="lazy" src="img/portfolio/0.jpg" alt="Zombie Survival Apocalyptic" width="542" height="631">
-          <span class="round"><svg class="icon play" aria-hidden="true"><use href="#play"/></svg></span>
-        </button>
-        <p class="meta">Survival · Developer</p><h3>Zombie Survival Apocalyptic</h3>
-        <p>A top-down prototype about keeping a horde away from the vehicle.</p>
-      </article>
-      <article id="baker">
-        <button class="visual" data-open="baker" aria-label="Watch Baker John gameplay">
-          <img loading="lazy" src="img/portfolio/3.jpg" alt="Baker John" width="476" height="496">
-          <span class="round"><svg class="icon play" aria-hidden="true"><use href="#play"/></svg></span>
-        </button>
-        <p class="meta">Management · Developer</p><h3>Baker John</h3>
-        <p>Move baked goods around a looping conveyor and keep the line running.</p>
-      </article>
-      <article id="quiz">
-        <button class="visual" data-open="quiz" aria-label="Watch Bil Kazan gameplay">
-          <img loading="lazy" src="media/WannaBeMillionare.webp" alt="Bil Kazan" width="600" height="362">
-          <span class="round"><svg class="icon play" aria-hidden="true"><use href="#play"/></svg></span>
-        </button>
-        <p class="meta">Quiz · Developer</p><h3>Bil Kazan</h3>
-        <p>I stored the questions in ScriptableObjects so I could change the length of a timed quiz.</p>
-        <a class="link" href="https://github.com/Umutml/WannaBeMillionare">View code <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
-      </article>
-      <article id="click">
-        <button class="visual" data-open="click" aria-label="Watch Clicker Ball gameplay">
-          <img loading="lazy" src="media/ClickerBall.webp" alt="Clicker Ball" width="600" height="362">
-          <span class="round"><svg class="icon play" aria-hidden="true"><use href="#play"/></svg></span>
-        </button>
-        <p class="meta">Arcade · Developer</p><h3>Clicker Ball</h3>
-        <p>I built a target game with three difficulty settings and a limited number of lives.</p>
-        <a class="link" href="https://github.com/Umutml/ClickerBall">View code <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
       </article>
       </div>
     </details>

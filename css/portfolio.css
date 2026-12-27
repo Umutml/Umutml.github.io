@@ -134,6 +134,13 @@ details[open]>summary:after{content:"−"}
 .dark h3,.cards h3{font-size:clamp(30px,3.2vw,56px)}
 .dark article p:last-child{margin-top:16px;color:#e3e0d9}
 .dark .pair .meta{margin:22px 0 12px}
+.dark .pair h3{font-size:clamp(27px,3vw,48px);text-wrap:balance}
+.supporting{display:grid;grid-template-columns:32% 1fr;gap:4%;align-items:center;border-top:1px solid #65645c;margin-top:42px;padding-top:38px}
+.supporting .meta{margin:0 0 10px}
+@media(min-width:741px){
+  #archive .cards{grid-template-columns:repeat(2,1fr)}
+  .supporting h3{font-size:clamp(26px,2.6vw,40px)}
+}
 .football{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:38px 0;margin-bottom:48px;border-block:1px solid #65645c;align-items:center}
 .football h3{font-size:clamp(50px,5.8vw,90px)}
 .football strong{display:block;margin:16px 0 5px}
@@ -266,6 +273,7 @@ dialog::backdrop{background:#090908e8}
   .rail{grid-auto-columns:70%;gap:10px}
   .pair,.cards{grid-template-columns:1fr}
   .dark .pair{gap:38px}
+  .supporting{grid-template-columns:1fr;gap:20px}
   .football{grid-template-columns:1fr}
   .football dl{justify-content:start}
   .football dd{font-size:55px}

@@ -8,6 +8,7 @@ const films = {
   grow: local('Grow Manor', 'grow-manor-gameplay-1080', 'gm-worker', 'A greenhouse worker, harvest, phone orders and a trip across town. Police arrive at dusk. The manor lights up at night.'),
   short: local('Grow Manor · Short cut', 'grow-manor-gameplay', 'gm-garage', 'From the first garage to a greenhouse, a scooter delivery, a police raid and the manor.'),
   heroes: youtube('No Surrender Heroes', '39Z9xFfhqWQ'),
+  zombie: youtube('Zombie Survival Apocalyptic', 'TGd-jZM_Trw'),
   war: youtube('NS The War', 'hFh32XwrhJg'),
   first: local('Clash Card Battler · Day one','clash-1','clash-1','The first units cross the test board after a player spends mana.',true),
   last: local('Clash Card Battler · Final day','clash-2','clash-2','Two clients see the same units fight across two bridges.'),
@@ -17,11 +18,6 @@ const films = {
   pops: local('Connect the Pops','number-puzzle','number-puzzle','A finger traces matching numbers to merge them into larger values.',true),
   sumo: youtube('Sumo Fight','lH8CeaDmJk0'),
   juger: youtube('Juger Rick','FOa_WvdYiOQ'),
-  roller: youtube('Ball Roller','Vmr6CZFDwVw'),
-  zombie: youtube('Zombie Survival Apocalyptic','TGd-jZM_Trw'),
-  baker: youtube('Baker John','5tp6e18sgAY'),
-  quiz: local('Bil Kazan','WannaBeMillionare','WannaBeMillionare','A timer counts down as the player picks from four answers.'),
-  click: local('Clicker Ball','ClickerBall','ClickerBall','The player clicks moving targets and tries to keep all three lives.')
 };
 
 const $ = selector => document.querySelector(selector);
@@ -29,7 +25,7 @@ const all = selector => Array.from(document.querySelectorAll(selector));
 const featured = [
   ['grow', '#grow-manor', 'Building Grow Manor in Unity 6', '00:42'],
   ['heroes', '#heroes', 'No Surrender Heroes', 'Trailer'],
-  ['war', '#the-war', 'NS The War', 'Trailer']
+  ['zombie', '#zombie', 'Zombie Survival Apocalyptic', 'Gameplay']
 ];
 let feature = 0;
 all('[data-step]').forEach(button => button.addEventListener('click', () => {
