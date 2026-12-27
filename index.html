@@ -20,7 +20,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/portfolio.css?v=5.4">
+  <link rel="stylesheet" href="css/portfolio.css?v=5.6">
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/anton-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +33,7 @@
     "knowsAbout":["Unity","C#","Multiplayer games","Mobile game development","Performance profiling","CI/CD"]
   }
   </script>
-  <script src="js/portfolio.js?v=5.4" defer></script>
+  <script src="js/portfolio.js?v=5.6" defer></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -99,7 +99,7 @@
     <div class="heading">
       <h2>Selected work</h2>
       <nav aria-label="Browse projects">
-        <a href="#grow-manor">In progress</a><a href="#live-games">Highlights</a><a href="#prototypes">Prototypes</a>
+        <a href="#grow-manor">In progress</a><a href="#games">Games</a><a href="#live-games">Highlights</a><a href="#prototypes">Prototypes</a>
       </nav>
     </div>
     <article id="grow-manor" class="feature">
@@ -156,6 +156,35 @@
           <img loading="lazy" src="img/preview/gm-manor.webp" alt="Expansion" width="480" height="270"><span>Expansion<svg class="icon expand" aria-hidden="true"><use href="#expand"/></svg></span>
         </button>
       </div>
+    </div>
+  </section>
+  <section id="games" class="wrap">
+    <div class="heading"><h2>Games</h2></div>
+    <div class="cards showcase-games">
+      <article id="juger">
+        <button class="visual" data-open="juger" aria-label="Watch Juger Rick gameplay">
+          <img loading="lazy" src="media/juger-rick.webp" alt="Rick above the launch site at sunset" width="1280" height="720">
+          <span class="round"><svg class="icon play" aria-hidden="true"><use href="#play"/></svg></span>
+        </button>
+        <p class="meta">2D platformer · Three stages</p><h3>Juger Rick</h3>
+        <p>Guide Rick through three stages on a jetpack that refuels when he lands. Switch between three weapons, roll past incoming fire and catch a fuel ring midair to reach the launch deck.</p>
+      </article>
+      <article id="pops">
+        <button class="visual" data-open="pops" aria-label="Watch Connect the Pops gameplay">
+          <img loading="lazy" src="media/connect-the-pops.webp" alt="A chain of numbered pearls on a five-by-five reef board" width="720" height="1280">
+          <span class="round"><svg class="icon play" aria-hidden="true"><use href="#play"/></svg></span>
+        </button>
+        <p class="meta">Number puzzle · Pearl Lagoon</p><h3>Connect the Pops</h3>
+        <p>Link matching pearls across three reefs. Four clear a row, five clear a cross and six earn a shuffle.</p>
+      </article>
+      <article id="sumo">
+        <button class="visual" data-open="sumo" aria-label="Watch Sumo Fight gameplay">
+          <img loading="lazy" src="media/sumo-fight.webp" alt="Akamaru on the festival outfit selection screen" width="720" height="1280">
+          <span class="round"><svg class="icon play" aria-hidden="true"><use href="#play"/></svg></span>
+        </button>
+        <p class="meta">Arena brawler · Festival</p><h3>Sumo Fight</h3>
+        <p>Face seven bots in a festival ring. Grab rice balls to grow and dash into rivals from behind for double knockback.</p>
+      </article>
     </div>
   </section>
   <section id="live-games" class="dark">
@@ -222,7 +251,6 @@
         </button>
         <p class="meta">3D puzzle · Developer</p><h3>City Jam</h3>
         <p>I built a tray that clears matching sets of three as you pick objects from the city.</p>
-        <a class="link" href="https://github.com/Umutml/CityJam">View code <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
       </article>
       <article id="lidre">
         <button class="visual" data-open="lidre" aria-label="Watch Lidre gameplay">
@@ -233,39 +261,7 @@
         <p>I built waves of enemies that push an archer to defend the tower and upgrade between attacks.</p>
         <a class="link" href="https://github.com/Umutml/Loner-Tower-Defence">View code <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
       </article>
-      <article id="pops">
-        <button class="visual" data-open="pops" aria-label="Watch Connect the Pops gameplay">
-          <img loading="lazy" src="media/number-puzzle.webp" alt="Connect the Pops" width="540" height="960">
-          <span class="round"><svg class="icon play" aria-hidden="true"><use href="#play"/></svg></span>
-        </button>
-        <p class="meta">Number puzzle · Developer</p><h3>Connect the Pops</h3>
-        <p>I made it possible to undo the last step of a merge by tracing the same path backwards.</p>
-        <a class="link" href="https://github.com/Umutml/Connect-The-Pops">View code <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
-      </article>
     </div>
-    <details id="archive">
-      <summary>More prototypes <span>02</span></summary>
-      <div class="cards">
-      <article id="sumo">
-        <button class="visual" data-open="sumo" aria-label="Watch Sumo Fight gameplay">
-          <img loading="lazy" src="media/sumo.webp" alt="Sumo Fight" width="540" height="960">
-          <span class="round"><svg class="icon play" aria-hidden="true"><use href="#play"/></svg></span>
-        </button>
-        <p class="meta">Arena brawler · Developer</p><h3>Sumo Fight</h3>
-        <p>I built a knockout arena where a well-timed charge sends rivals over the edge.</p>
-        <a class="link" href="https://github.com/Umutml/SumoIO-Rusher">View code <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
-      </article>
-      <article id="juger">
-        <button class="visual" data-open="juger" aria-label="Watch Juger Rick gameplay">
-          <img loading="lazy" src="img/portfolio/5.jpg" alt="Juger Rick" width="1035" height="786">
-          <span class="round"><svg class="icon play" aria-hidden="true"><use href="#play"/></svg></span>
-        </button>
-        <p class="meta">2D platformer · Developer</p><h3>Juger Rick</h3>
-        <p>I designed tilemap levels and programmed enemies and shooting.</p>
-        <a class="link" href="https://github.com/Umutml/JugerRick-2D-Platformer">View code <svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
-      </article>
-      </div>
-    </details>
   </section>
   <section class="experience" id="career">
     <div class="wrap resume">
@@ -273,9 +269,6 @@
       <div>
         <article><p class="meta">2026 – Now</p><h3>Independent developer</h3>
           <p>I build the simulation, economy and gameplay systems for <a href="#grow-manor">Grow Manor</a>.</p>
-          <details id="toolbox"><summary>How I use AI in development</summary>
-            <p>I worked on No Surrender Heroes and The War before I started using AI tools. Today I use agents to prototype features and write tests, with MCP connecting them to the Unity Editor. I decide what to build, review the code and playtest the results.</p>
-          </details>
         </article>
         <article id="kumkuat"><p class="meta">2025 – 2026</p><h3>Kumkuat Games · Game Developer</h3>
           <p>On <a href="#football-mates">Football Mates</a>, I used VContainer and UniTask to separate client features, connected live matches through SignalR and WebSocket, and integrated REST APIs, Firebase Analytics and ironSource mediation.</p></article>

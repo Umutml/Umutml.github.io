@@ -7,6 +7,9 @@ const youtube = (title, id) => ({ title, id, description: 'If the player is unav
 const films = {
   grow: local('Grow Manor', 'grow-manor-gameplay-1080', 'gm-worker', 'A greenhouse worker, harvest, phone orders and a trip across town. Police arrive at dusk. The manor lights up at night.'),
   short: local('Grow Manor · Short cut', 'grow-manor-gameplay', 'gm-garage', 'From the first garage to a greenhouse, a scooter delivery, a police raid and the manor.'),
+  juger: local('Juger Rick','juger-rick','juger-rick','Rick dodges shots, changes weapons and refuels in midair across three stages.'),
+  pops: local('Connect the Pops','connect-the-pops','connect-the-pops','Chains of matching pearls clear rows and columns across three reefs.',true),
+  sumo: local('Sumo Fight','sumo-fight','sumo-fight','One player faces seven local bots. A dash from behind doubles the knockback.',true),
   heroes: youtube('No Surrender Heroes', '39Z9xFfhqWQ'),
   zombie: youtube('Zombie Survival Apocalyptic', 'TGd-jZM_Trw'),
   war: youtube('NS The War', 'hFh32XwrhJg'),
@@ -15,17 +18,17 @@ const films = {
   clash: youtube('Clash Card Battler','hEWqoCLH-uQ'),
   city: local('City Jam','city-puzzle','city-puzzle','Pick objects from the city to clear three matching pieces from the tray.',true),
   lidre: local('Lidre','tower-defence','tower-defence','An archer defends the tower as waves of enemies close in.',true),
-  pops: local('Connect the Pops','number-puzzle','number-puzzle','A finger traces matching numbers to merge them into larger values.',true),
-  sumo: youtube('Sumo Fight','lH8CeaDmJk0'),
-  juger: youtube('Juger Rick','FOa_WvdYiOQ'),
 };
 
 const $ = selector => document.querySelector(selector);
 const all = selector => Array.from(document.querySelectorAll(selector));
 const featured = [
   ['grow', '#grow-manor', 'Building Grow Manor in Unity 6', '00:42'],
+  ['juger', '#juger', 'Juger Rick', '00:28'],
   ['heroes', '#heroes', 'No Surrender Heroes', 'Trailer'],
-  ['zombie', '#zombie', 'Zombie Survival Apocalyptic', 'Gameplay']
+  ['zombie', '#zombie', 'Zombie Survival Apocalyptic', 'Gameplay'],
+  ['pops', '#pops', 'Connect the Pops', '00:19'],
+  ['sumo', '#sumo', 'Sumo Fight', '00:21']
 ];
 let feature = 0;
 all('[data-step]').forEach(button => button.addEventListener('click', () => {
@@ -34,6 +37,7 @@ all('[data-step]').forEach(button => button.addEventListener('click', () => {
   const film = films[key];
   const screen = $('.lcd');
   screen.dataset.open = key;
+  screen.classList.toggle('vertical', !!film.portrait);
   $('.lcd img').removeAttribute('srcset');
   $('.lcd img').src = film.poster?.replace('media/gm-worker.webp', 'img/preview/gameplay.webp') || $(hash + ' img').src;
   $('.screen-caption b').textContent = film.title;
