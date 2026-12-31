@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; media-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Gameplay · Umut Muslihoğlu</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#102535;color:#fff;font:16px/1.45 system-ui,sans-serif}
+    main{min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:12px;padding:16px}
+    header{display:flex;flex-direction:column;align-items:center}
+    a{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#80e4c8;text-underline-offset:4px}
+    h1,p{margin:0;text-align:center}
+    h1{font-size:clamp(21px,3.6vh,32px);letter-spacing:-.025em}
+    p{max-width:38ch}
+    video{max-width:100%;max-height:calc(100vh - 116px);max-height:calc(100dvh - 116px);border-radius:10px;background:#081620}
+    @media(max-height:520px){main{padding:0}main:has(video:not([hidden])) header{display:none}video{max-height:100dvh;border-radius:0}}
+  </style>
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/" rel="noreferrer">Umut Muslihoğlu</a>
+      <h1>Gameplay</h1>
+    </header>
+    <p role="status">Open the full link in the portfolio PDF to watch this video.</p>
+    <video hidden controls playsinline autoplay muted aria-label="Gameplay"></video>
+  </main>
+</body>
+</html>

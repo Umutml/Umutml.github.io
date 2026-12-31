@@ -7,6 +7,7 @@ $mime = @{
   ".png"="image/png"; ".jpg"="image/jpeg"; ".webp"="image/webp"; ".mp4"="video/mp4"
   ".svg"="image/svg+xml"; ".ico"="image/x-icon"; ".pdf"="application/pdf"; ".woff2"="font/woff2"
   ".webmanifest"="application/manifest+json"; ".txt"="text/plain"; ".xml"="application/xml"
+  ".bin"="application/octet-stream"
 }
 $listener.Start()
 Write-Host "Preview http://localhost:$Port/"
