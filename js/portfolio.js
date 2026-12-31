@@ -23,7 +23,7 @@ const films = {
 const $ = selector => document.querySelector(selector);
 const all = selector => Array.from(document.querySelectorAll(selector));
 const featured = [
-  ['grow', '#grow-manor', 'Building Grow Manor in Unity 6', '00:42'],
+  ['grow', '#grow-manor', 'Grow Manor', '00:42'],
   ['juger', '#juger', 'Juger Rick', '00:28'],
   ['heroes', '#heroes', 'No Surrender Heroes', 'Trailer'],
   ['zombie', '#zombie', 'Zombie Survival Apocalyptic', 'Gameplay'],
